@@ -1,0 +1,56 @@
+# --- Налаштування PyCharm / JetBrains ---
+.idea/
+*.iws
+out/
+.pytest_cache/
+
+# --- Віртуальне оточення (Virtual Environments) ---
+.venv/
+venv/
+ENV/
+env/
+Active/
+
+# --- Специфіка Python (Кеш та збірка) ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- Конфігураційні файли та Секрети (ВАЖЛИВО!) ---
+# Ніколи не пушіть паролі та токени на GitHub
+.env
+.env.*
+!.env.example
+config.py
+secrets.json
+
+# --- Бази даних (Якщо використовуєте локально) ---
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Логи та тимчасові файли ---
+*.log
+logs/
+.cache/
+.mypy_cache/
+.ruff_cache/

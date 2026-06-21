@@ -1,14 +1,25 @@
-from sqlmodel import SQLModel, create_engine, Session
-from typing import Generator
-
-DATABASE_URL = "sqlite:///./test.db"
-engine = create_engine(DATABASE_URL, echo=True)
+from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
+from sqlmodel.ext.asyncio.session import AsyncSession
+from typing import AsyncGenerator
 
 
-def init_db():
-    SQLModel.metadata.create_all(engine)
+DATABASE_URL = "sqlite+aiosqlite:///./test.db"
 
 
-def get_session() -> Generator[Session, None, None]:
-    with Session(engine) as session:
+engine = create_async_engine(
+    DATABASE_URL,
+    echo=True,
+    connect_args={"check_same_thread": False},
+)
+
+
+async_session = async_sessionmaker(
+    bind=engine,
+    class_=AsyncSession,
+    expire_on_commit=False,
+)
+
+
+async def get_session() -> AsyncGenerator[AsyncSession, None]:
+    async with async_session() as session:
         yield session
